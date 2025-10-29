@@ -3,17 +3,14 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\Hobby;
 use App\Http\Controllers\ProjectController;
-
+use App\Http\Controllers\ExperienceController;
 
 
 Route::get('/', function () {
     return view('home');
 })->name('home');
 
-Route::get('/about', function () {
-    $hobbies = Hobby::all();
-    return view('about', compact('hobbies'));
-})->name('about');
+Route::get('/about', [ExperienceController::class, 'index'])->name('about');
 
 Route::get('/project', [ProjectController::class, 'index'])->name('projects.index');
 

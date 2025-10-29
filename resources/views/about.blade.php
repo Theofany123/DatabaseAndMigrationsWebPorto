@@ -44,88 +44,22 @@
 
   <h2 class="text-3xl font-bold text-blue-900 text-center mb-16">My Experience</h2>
 
-  <div class="relative max-w-4xl mx-auto">
-    <div class="absolute left-1/2 top-0 w-1 bg-blue-400 h-full transform -translate-x-1/2"></div>
+<div class="relative max-w-4xl mx-auto">
+  <div class="absolute left-1/2 top-0 w-1 bg-blue-400 h-full transform -translate-x-1/2"></div>
 
-    <div id="timeline" class="space-y-16">
-      <div class="timeline-item relative flex items-center justify-start opacity-0 translate-y-8 transition-all duration-400">
-        <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 ml-0 mr-auto">
-          <h3 class="text-xl font-bold text-blue-700">Student Academy</h3>
-          <p class="text-sm text-gray-600">Sep 2024 - Juni 2025 | Informatic Student Union</p>
-        </div>
-      </div>
-
-      <div class="timeline-item relative flex items-center justify-end opacity-0 translate-y-8 transition-all duration-700">
-        <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 mr-0 ml-auto">
-          <h3 class="text-xl font-bold text-blue-700">Connect and Fellowship Division</h3>
-          <p class="text-sm text-gray-600">Oct 2024 - Juni 2025 | Faith Diversity Unity</p>
-        </div>
-      </div>
-
-      <div class="timeline-item relative flex items-center justify-start opacity-0 translate-y-8 transition-all duration-700">
-        <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 ml-0 mr-auto">
-          <h3 class="text-xl font-bold text-blue-700">Head of the Committee</h3>
-          <p class="text-sm text-gray-600">Jun 2025 | Devforge Hackathon UI/UX</p>
-        </div>
-      </div>
-
-      <div class="timeline-item relative flex items-center justify-end opacity-0 translate-y-8 transition-all duration-700">
-        <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 mr-0 ml-auto">
-          <h3 class="text-xl font-bold text-blue-700">Core Team</h3>
-          <p class="text-sm text-gray-600">Oct 2024 - Present | Google Developer Group On Campus</p>
-        </div>
-      </div>
-
-      <div class="timeline-item relative flex items-center justify-start opacity-0 translate-y-8 transition-all duration-700">
-        <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 ml-0 mr-auto">
-          <h3 class="text-xl font-bold text-blue-700">Marketing Division</h3>
-          <p class="text-sm text-gray-600">Nov 2024 - May 2025 | Entrance 3.0 UC Makassar</p>
-        </div>
-      </div>
-
-      <div class="timeline-item relative flex items-center justify-end opacity-0 translate-y-8 transition-all duration-700">
-        <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 mr-0 ml-auto">
-          <h3 class="text-xl font-bold text-blue-700">AMD / Advice and Mentoring Department</h3>
-          <p class="text-sm text-gray-600">Dec 2024 - Sep 2025 | Oweek UC Makassar</p>
-        </div>
-      </div>
-
-      <div class="timeline-item relative flex items-center justify-start opacity-0 translate-y-8 transition-all duration-700">
-        <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 ml-0 mr-auto">
-          <h3 class="text-xl font-bold text-blue-700">Event Division</h3>
-          <p class="text-sm text-gray-600">Jan 2025 | National Programming Logic Competition</p>
-        </div>
-      </div>
-
-      <div class="timeline-item relative flex items-center justify-end opacity-0 translate-y-8 transition-all duration-700">
-        <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 mr-0 ml-auto">
-          <h3 class="text-xl font-bold text-blue-700">Event Division of DevFest</h3>
-          <p class="text-sm text-gray-600">Nov 2024 | Google Developer Group</p>
-        </div>
-      </div>
-
-      <div class="timeline-item relative flex items-center justify-start opacity-0 translate-y-8 transition-all duration-700">
-        <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 ml-0 mr-auto">
-          <h3 class="text-xl font-bold text-blue-700">Co Lead</h3>
-          <p class="text-sm text-gray-600">Sept 2025 - Present | Google Developer Group On Campus UC Makassar</p>
-        </div>
-      </div>
-
-      <div class="timeline-item relative flex items-center justify-end opacity-0 translate-y-8 transition-all duration-700">
-        <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 mr-0 ml-auto">
-          <h3 class="text-xl font-bold text-blue-700">President of Organization</h3>
-          <p class="text-sm text-gray-600">Jul 2025 - Present | Informatic Student Union</p>
-        </div>
-      </div>
-
-      <div class="timeline-item relative flex items-center justify-start opacity-0 translate-y-8 transition-all duration-700">
-        <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 ml-0 mr-auto">
-          <h3 class="text-xl font-bold text-blue-700">Secretary</h3>
-          <p class="text-sm text-gray-600">Oktober 2025 - Sekarang | Campjur UC Makassar</p>
-        </div>
-      </div>
-    </div>
+  <div id="timeline" class="space-y-16">
+   @foreach ($experiences as $experience)
+<div class="timeline-item relative flex items-center justify-{{ $experience->alignment }} opacity-0 translate-y-8 transition-all duration-700">
+  <div class="bg-white shadow-lg rounded-2xl p-6 w-5/12 
+    @if($experience->alignment == 'left') ml-0 mr-auto @else mr-0 ml-auto @endif">
+      <h3 class="text-xl font-bold text-blue-700">{{ $experience->title }}</h3>
+      <p class="text-sm text-gray-600">{{ $experience->duration }} | {{ $experience->organization }}</p>
   </div>
+</div>
+@endforeach
+
+  </div>
+</div>
 
   <style>
     .timeline-item {
